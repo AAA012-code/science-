@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الأحماض الأمينية: تسمية ورسم</title>
+<meta name="claude:search" content="صفحة تفاعلية لدراسة الأحماض الأمينية من جدول (5-1): عرض مرتب حسب المجموعات مع رسم التراكيب، وإخفاء الاسم أو الرسم للتسميع، وبطاقات تعليمية، واختبار اختيار من متعدد. تشبه بطاقات الحفظ في الكيمياء الحيوية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--ink:#17232d;--mut:#5d6b77;--line:#d5dde3;--acc:#0e6b78;--ok:#1d8a53;--bad:#c23b3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161b;--card:#18222a;--ink:#e6edf2;--mut:#98a7b3;--line:#2c3a45;--acc:#4fc3d1;--ok:#4cc88a;--bad:#ef7a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161b;--card:#18222a;--ink:#e6edf2;--mut:#98a7b3;--line:#2c3a45;--acc:#4fc3d1;--ok:#4cc88a;--bad:#ef7a7a;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Tajawal',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:26px;margin:6px 0 0}
+.sub{color:var(--mut);margin:0 0 14px}
+nav{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;font:inherit;font-weight:500;color:var(--mut);cursor:pointer}
+nav button.on{color:var(--acc);border-color:var(--acc);font-weight:700}
+button{font:inherit;cursor:pointer}
+button:focus-visible,.aa:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+h2{font-size:18px;margin:22px 0 8px;display:flex;align-items:baseline;gap:8px}
+h2 small{color:var(--mut);font-weight:400;font-size:14px;direction:ltr}
+.aa{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--g);border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.nm{min-width:150px}
+.nm b{display:block;font-size:19px}
+.nm span{direction:ltr;display:inline-block;color:var(--mut)}
+.ess{font-size:13px;font-weight:700;color:var(--g);margin-inline-start:6px}
+.sv{direction:ltr;overflow-x:auto;max-width:100%;padding:4px 2px 22px}
+.ch{display:inline-flex;align-items:center;gap:1px;white-space:nowrap;font:17px/1.2 'Times New Roman',serif;margin-bottom:6px}
+.ca{position:relative;display:inline-block}
+.am{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:.85em}
+.col{display:flex;flex-direction:column;gap:14px}
+svg.rg{stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+svg.rg text{fill:currentColor;stroke:none;font:14px 'Tajawal',sans-serif}
+svg.rg .bg{fill:var(--card);stroke:none}
+.hideN:not(.x) .aa:not(.show) .nm{filter:blur(9px)}
+.hideS .aa:not(.show) .sv{filter:blur(9px)}
+.aa{cursor:pointer}
+.hint{color:var(--mut);font-size:14px;margin:0 0 10px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:250px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}
+.fc .big{font-size:26px;font-weight:700}
+.fc .en{direction:ltr;color:var(--mut)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{flex:1;min-width:120px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.prog{color:var(--mut);font-size:14px;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:start;margin-top:8px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.score{font-size:34px;font-weight:700;text-align:center;margin:20px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>الأحماض الأمينية</h1>
+<p class="sub">التسمية والرسم حسب جدول (5-1)</p>
+<nav>
+<button class="on" data-v="v1">الجدول</button>
+<button data-v="v2">بطاقات</button>
+<button data-v="v3">اختبار</button>
+</nav>
+
+<section id="v1">
+<div class="chips">
+<button class="chip" id="cN">إخفاء الاسم</button>
+<button class="chip" id="cS">إخفاء الرسم</button>
+<button class="chip" id="cE">الأساسية فقط</button>
+</div>
+<p class="hint" id="h1">اضغط على أي حمض لإظهار الجزء المخفي.</p>
+<div id="list"></div>
+</section>
+
+<section id="v2" hidden>
+<div class="chips">
+<button class="chip on" id="m1">أرى الرسم وأذكر الاسم</button>
+<button class="chip" id="m2">أرى الاسم وأرسم</button>
+</div>
+<div class="prog" id="fp"></div>
+<div id="fc"></div>
+</section>
+
+<section id="v3" hidden><div id="qz"></div></section>
+</main>
+
+<script>
+var N='NH<sub>3</sub><sup>+</sup>',O='COO<sup>−</sup>',C2='CH<sub>2</sub>';
+function hex(l){return '<svg class="rg" viewBox="0 0 70 70" width="56" height="56"><polygon points="61,35 48,57.5 22,57.5 9,35 22,12.5 48,12.5"/><circle cx="35" cy="35" r="13"/><line x1="61" y1="35" x2="70" y2="35"/>'+(l?'<line x1="0" y1="35" x2="9" y2="35"/>':'')+'</svg>';}
+var indole='<svg class="rg" viewBox="0 0 110 76" width="92" height="64"><polygon points="61,35 48,57.5 22,57.5 9,35 22,12.5 48,12.5"/><circle cx="35" cy="35" r="13"/><polygon points="48,57.5 61,35 88,28 96,55 72,68"/><line x1="88" y1="28" x2="110" y2="28"/><circle class="bg" cx="96" cy="55" r="10"/><text x="96" y="60" text-anchor="middle">N</text><text x="97" y="74" text-anchor="middle" style="font-size:11px">H</text></svg>';
+var imid='<svg class="rg" viewBox="0 0 100 80" width="84" height="67"><polygon points="40,12 67,32 57,64 23,64 13,32"/><line x1="67" y1="32" x2="100" y2="32"/><circle class="bg" cx="57" cy="64" r="9"/><text x="57" y="69" text-anchor="middle">N</text><circle class="bg" cx="13" cy="32" r="12"/><text x="13" y="37" text-anchor="middle">NH</text></svg>';
+function pro(oh){return '<svg class="rg" viewBox="0 -12 130 102" width="130" height="102"><polygon points="40,12 67,32 57,64 23,64 13,32"/><line x1="57" y1="64" x2="78" y2="64"/><text x="80" y="69" style="font-size:15px">COO⁻</text><circle class="bg" cx="23" cy="64" r="9"/><text x="23" y="69" text-anchor="middle">N</text><text x="8" y="86" style="font-size:11px">H₂⁺</text>'+(oh?'<line x1="40" y1="12" x2="40" y2="2"/><text x="40" y="-2" text-anchor="middle">OH</text>':'')+'</svg>';}
+function st(r){return '<span class="ch">'+r+'–<span class="ca">CH<span class="am">'+N+'</span></span>–'+O+'</span>';}
+var G=[['ali','أليفاتية','Aliphatic','#c0763a'],['bas','قاعدية','Basic','#2f6fd0'],['aci','حامضية','Acidic','#d0405a'],['ami','أميدات حامضية','Acidic amides','#2f9d78'],['sul','حاوية كبريت','Sulfur-containing','#b8940a'],['het','غير متجانسة الحلقة','Heterocyclic','#8a4fc4'],['aro','أروماتية','Aromatic','#d6559b']];
+function a(g,ar,en,ab,e,h){return {g:g,ar:ar,en:en,ab:ab,e:e,h:h};}
+var A=[
+a('ali','كلايسين','Glycine','Gly',0,st('H')),
+a('ali','ألانين','Alanine','Ala',0,st('CH<sub>3</sub>')),
+a('ali','فالين','Valine','Val',2,st('(CH<sub>3</sub>)<sub>2</sub>CH')),
+a('ali','لوسين','Leucine','Leu',2,st('(CH<sub>3</sub>)<sub>2</sub>CH–'+C2)),
+a('ali','أيزوليوسين','Isoleucine','Ile',2,st('CH<sub>3</sub>–'+C2+'–CH(CH<sub>3</sub>)')),
+a('ali','سيرين','Serine','Ser',0,st('HO–'+C2)),
+a('ali','ثريونين','Threonine','Thr',2,st('CH<sub>3</sub>–CH(OH)')),
+a('bas','لايسين','Lysine','Lys',2,st('H<sub>2</sub>N–'+C2+'–'+C2+'–'+C2+'–'+C2)),
+a('bas','أرجنين','Arginine','Arg',1,st('H<sub>2</sub>N–C(=NH)–NH–'+C2+'–'+C2+'–'+C2)),
+a('aci','حامض أسبارتيك','Aspartic acid','Asp',0,st('<sup>−</sup>OOC–'+C2)),
+a('aci','حامض كلوتاميك','Glutamic acid','Glu',0,st('<sup>−</sup>OOC–'+C2+'–'+C2)),
+a('ami','أسباراجين','Asparagine','Asn',0,st('H<sub>2</sub>N–OC–'+C2)),
+a('ami','كلوتامين','Glutamine','Gln',0,st('H<sub>2</sub>N–OC–'+C2+'–'+C2)),
+a('sul','سيستين','Cysteine','Cys',0,st('HS–'+C2)),
+a('sul','سيستين (ثنائي)','Cystine','Cys–Cys',0,'<span class="col">'+st('S–'+C2)+st('S–'+C2)+'</span>'),
+a('sul','ميثيونين','Methionine','Met',2,st('CH<sub>3</sub>–S–'+C2+'–'+C2)),
+a('het','ترايبتوفان','Tryptophan','Trp',2,st(indole+C2)),
+a('het','هيستيدين','Histidine','His',1,st(imid+C2)),
+a('het','برولين','Proline','Pro',0,pro(0)),
+a('het','هيدروكسي برولين','Hydroxyproline','Hyp',0,pro(1)),
+a('aro','فنيل ألانين','Phenylalanine','Phe',2,st(hex(0)+C2)),
+a('aro','تايروسين','Tyrosine','Tyr',0,st('HO'+hex(1)+C2))
+];
+A.forEach(function(x,i){x.id=i;});
+var $=function(s){return document.querySelector(s);};
+var on={N:0,S:0,E:0};
+function gc(k){for(var i=0;i<G.length;i++)if(G[i][0]==k)return G[i];}
+function badge(x){return x.e==2?'<span class="ess">أساسي</span>':x.e==1?'<span class="ess">أساسي (؟)</span>':'';}
+function list(){
+ var h='';
+ G.forEach(function(g){
+  var xs=A.filter(function(x){return x.g==g[0]&&(!on.E||x.e);});
+  if(!xs.length)return;
+  h+='<h2>'+g[1]+' <small>'+g[2]+'</small></h2>';
+  xs.forEach(function(x){h+='<div class="aa" tabindex="0" style="--g:'+g[3]+'"><div class="nm"><b>'+x.ar+badge(x)+'</b><span>'+x.en+' ('+x.ab+')</span></div><div class="sv">'+x.h+'</div></div>';});
+ });
+ var L=$('#list');L.innerHTML=h;
+ L.className=(on.N?'hideN ':'')+(on.S?'hideS':'');
+ L.querySelectorAll('.aa').forEach(function(el){
+  var t=function(){el.classList.toggle('show');};
+  el.onclick=t;el.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t();}};
+ });
+}
+function tog(id,k){$(id).onclick=function(){on[k]=!on[k];this.classList.toggle('on',!!on[k]);list();};}
+tog('#cN','N');tog('#cS','S');tog('#cE','E');
+document.querySelectorAll('nav button').forEach(function(b){
+ b.onclick=function(){
+  document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x==b);});
+  ['v1','v2','v3'].forEach(function(v){$('#'+v).hidden=v!=b.dataset.v;});
+  if(b.dataset.v=='v2')fc();
+  if(b.dataset.v=='v3')newQuiz();
+ };
+});
+
+var known={},cur=null,flip=false,mode=1;
+function pick(){var p=A.filter(function(x){return !known[x.id];});return p.length?p[Math.floor(Math.random()*p.length)]:null;}
+function nameBlock(x){var g=gc(x.g);return '<div class="big">'+x.ar+'</div><div class="en">'+x.en+' ('+x.ab+')</div><div style="color:var(--mut)">'+g[1]+'</div>';}
+function fc(next){
+ if(next||!cur){cur=pick();flip=false;}
+ var n=Object.keys(known).length;
+ $('#fp').textContent='تم حفظ '+n+' من '+A.length;
+ if(!cur){$('#fc').innerHTML='<div class="qbox"><div class="score">انتهت البطاقات</div><button class="btn p" id="rs">ابدأ من جديد</button></div>';$('#rs').onclick=function(){known={};fc(1);};return;}
+ var front=mode==1?'<div class="sv" style="padding-bottom:26px">'+cur.h+'</div>':nameBlock(cur);
+ var back=mode==1?nameBlock(cur):'<div class="sv" style="padding-bottom:26px">'+cur.h+'</div>';
+ var q=mode==1?'ما اسم هذا الحمض؟':'ارسم تركيبه ثم اقلب البطاقة';
+ $('#fc').innerHTML='<div class="fc" id="card" tabindex="0">'+(flip?'<div>'+front+'</div><hr style="width:60%;border:0;border-top:1px solid var(--line)"><div>'+back+'</div>':'<div style="color:var(--mut)">'+q+'</div>'+front+'<div style="color:var(--mut);font-size:14px">اضغط لإظهار الجواب</div>')+'</div>'+(flip?'<div class="row"><button class="btn" id="no">أعيدها لاحقًا</button><button class="btn p" id="yes">أعرفها</button></div>':'');
+ $('#card').onclick=function(){if(!flip){flip=true;fc();}};
+ if(flip){$('#yes').onclick=function(){known[cur.id]=1;fc(1);};$('#no').onclick=function(){fc(1);};}
+}
+function setMode(m){mode=m;$('#m1').classList.toggle('on',m==1);$('#m2').classList.toggle('on',m==2);fc(1);}
+$('#m1').onclick=function(){setMode(1);};$('#m2').onclick=function(){setMode(2);};
+
+var Q;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function newQuiz(){Q={i:0,s:0,l:shuffle(A).slice(0,10),done:0};qshow();}
+function qshow(){
+ if(Q.i>=Q.l.length){$('#qz').innerHTML='<div class="qbox"><div class="prog">النتيجة</div><div class="score">'+Q.s+' / '+Q.l.length+'</div><button class="btn p" id="again">اختبار جديد</button></div>';$('#again').onclick=newQuiz;return;}
+ var x=Q.l[Q.i];
+ var opts=shuffle([x].concat(shuffle(A.filter(function(y){return y.id!=x.id;})).slice(0,3)));
+ var h='<div class="prog">سؤال '+(Q.i+1)+' من '+Q.l.length+'</div><div class="qbox"><div>ما اسم هذا الحمض الأميني؟</div><div class="sv" style="display:inline-block;padding-top:10px">'+x.h+'</div></div>';
+ opts.forEach(function(o){h+='<button class="opt" data-id="'+o.id+'">'+o.ar+' <span style="direction:ltr;display:inline-block;color:var(--mut)">('+o.ab+')</span></button>';});
+ h+='<div class="row" id="nx" hidden><button class="btn p" id="nb">التالي</button></div>';
+ $('#qz').innerHTML=h;
+ $('#qz').querySelectorAll('.opt').forEach(function(b){
+  b.onclick=function(){
+   if(Q.done==Q.i+1)return;Q.done=Q.i+1;
+   var ok=b.dataset.id==x.id;if(ok)Q.s++;
+   $('#qz').querySelectorAll('.opt').forEach(function(c){if(c.dataset.id==x.id)c.classList.add('ok');});
+   if(!ok)b.classList.add('no');
+   $('#nx').hidden=false;$('#nb').onclick=function(){Q.i++;qshow();};
+  };
+ });
+}
+list();
+</script>
+</body>
+</html>

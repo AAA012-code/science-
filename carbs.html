@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الكاربوهيدرات: أسئلة الفصل الثالث</title>
+<meta name="claude:search" content="أسئلة تفاعلية بالعربي عن الكاربوهيدرات في الكيمياء الحياتية: أسئلة سنوات سابقة، اختيارات، وإجابات نصية مع رسم الصيغ الحلقية.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#14263a;--mut:#5b6d80;--pri:#12497a;--gold:#a87408;--ok:#17734a;--no:#b23a3a;--line:#cfdde8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1a26;--card:#172637;--ink:#e7eff7;--mut:#9fb2c5;--pri:#7cc0f2;--gold:#e6b54a;--ok:#5fd39b;--no:#ff8f8f;--line:#2c435a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1a26;--card:#172637;--ink:#e7eff7;--mut:#9fb2c5;--pri:#7cc0f2;--gold:#e6b54a;--ok:#5fd39b;--no:#ff8f8f;--line:#2c435a}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.75 Tajawal,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:14px}
+h1{font-weight:800;font-size:1.6rem;margin:6px 0;color:var(--pri);border-bottom:4px solid var(--gold)}
+nav{display:flex;gap:6px;margin:12px 0}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+nav button{flex:1}button.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.c{background:var(--card);border-radius:14px;padding:14px;margin:12px 0;border-inline-start:5px solid var(--pri)}
+.y{color:var(--gold);font-size:.85rem}.q{font-weight:800}
+textarea{width:100%;box-sizing:border-box;min-height:80px;font:inherit;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px;margin:8px 0}
+.a{border-top:1.5px dashed var(--line);margin-top:10px;padding-top:6px;white-space:pre-line}
+.o{display:block;width:100%;text-align:start;margin:6px 0}
+.o.r{border-color:var(--ok);color:var(--ok);font-weight:800}.o.w{border-color:var(--no);color:var(--no)}
+.draw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr;white-space:normal}
+.draw figure{margin:0;text-align:center;font-size:.8rem}svg{max-width:100%;fill:var(--ink);stroke:var(--ink)}svg text{stroke:none;font:13px sans-serif}
+#score{text-align:center;color:var(--mut)}
+</style></head><body><main>
+<div style="text-align:center;background:var(--pri);color:var(--bg);border-radius:12px;padding:8px;font-weight:800;font-size:1.15rem">إعداد وتصميم: الأستاذ سجاد علاء</div>
+<h1>الكاربوهيدرات، الفصل الثالث</h1>
+<nav></nav><div id="score"></div><div id="list"></div>
+</main><script>
+// هاوورث: ups = اتجاه OH في فيشر (R=أسفل، L=أعلى)
+function T(x,y,s){return `<text x="${x}" y="${y}" text-anchor="middle">${s}</text>`}
+function sub(p,up,s,down){let[x,y]=p,o='';const L=(d,t)=>t?`<path d="M${x} ${y}v${d*20}"/>`+T(x,y+(d<0?-24:33),t):'';return L(-1,up)+L(1,down)}
+function hw(name,n,fn){const pyr=n==6;
+const P=pyr?[[165,90],[130,120],[75,120],[40,90],[75,60],[130,60]]:[[160,85],[130,120],[70,120],[40,85],[100,55]];
+let s=`<path fill="none" d="M${P.join('L')}Z"/>`;const O=pyr?P[5]:P[4];
+s+=`<circle cx="${O[0]}" cy="${O[1]}" r="9" style="fill:var(--card);stroke:none"/>`+T(O[0],O[1]+5,'O');
+fn.forEach((f,i)=>{if(f)s+=sub(P[i],f[0],0,f[1])});
+return `<figure><svg width="210" viewBox="0 0 210 180">${s}</svg><figcaption>${name}</figcaption></figure>`}
+const ud=d=>d=='R'?['H','OH']:['OH','H'];
+// ألدوز: cfg = C2 C3 C4 C5
+function ald(name,cfg,b,c2,c6){const[a,d,e]=cfg;let two=ud(a);if(c2)two=a=='R'?['H',c2]:[c2,'H'];
+return hw(name,6,[b?['OH','H']:['H','OH'],two,ud(d),ud(e),[c6||'CH₂OH','H']])}
+function ket(name,cfg,b){return hw(name,5,[b?['OH','CH₂OH']:['CH₂OH','OH'],ud(cfg[0]),ud(cfg[1]),['CH₂OH','H']])}
+const G='RLRR',M='LLRR',Ga='RLLR';
+const D=(...x)=>`<div class="draw">${x.join('')}</div>`;
+const two=(n,c)=>D(ald('α-D-'+n,c,0),ald('β-D-'+n,c,1));
+// أسئلة السنوات: [السنة، السؤال، الجواب، كلمات مفتاحية، رسم]
+const E=[
+['2024 صباحي ومسائي','ارسم الغلق الحلقي لسكر المانوز والكالاكتوز.','تتفاعل مجموعة الألديهايد (C1) مع OH على C5 فيتكون هيمي أستال بحلقة بايرانوز.\nOH اليمين في فيشر تنزل أسفل، واليسار تصعد أعلى. α: ‏OH على C1 أسفل، β: أعلى.',['هيمي','بايرانوز'],two('مانوز',M)+two('كالاكتوز',Ga)],
+['2021 و2023 و2019','ارسم الغلق الحلقي لـ D-كولوز و D-تالوز.','الاثنين سكر ألديهايدي سداسي، فيكونان حلقة بايرانوز بين C1 و C5.',['بايرانوز'],two('كولوز','RRLR')+two('تالوز','LLLR')],
+['2023 و2019','ارسم الغلق الحلقي لـ D-سوربوز و D-فركتوز.','سكر كيتوني: مجموعة الكيتون (C2) تتفاعل مع OH على C5 فيتكون هيمي كيتال بحلقة فورانوز.',['كيتال','فورانوز'],D(ket('α-D-سوربوز','RL',0),ket('α-D-فركتوز','LR',0))],
+['2021 و2019 و2017','قارن بين الأنانشيومرات والأنومرات والدياستريومرات.','الأنانشيومرات: متماثلان كل واحد صورة مرآة للثاني، مثل D و L كليسرالديهايد.\nالدياستريومرات: متماثلات ليست صور مرآة، تختلف بالخواص الفيزيائية والكيميائية، مثل الكلوكوز والكالاكتوز.\nالأنومرات: تختلف فقط بموقع OH على الكاربون الأنوميري بعد الغلق الحلقي (α و β).',['مرآة','أنوميري','α','β']],
+['2024 صباحي','وضح تأثير القاعدة على السكريات الأحادية.','عند إضافة الكلوكوز أو الفركتوز أو المانوز إلى محلول Ba(OH)₂ المشبع يتحول أحدها للآخر عبر مركب وسطي هو الإنيدايول.\nالقاعدة بدرجة حرارة عالية تسبب تحلل السكر وتجزئته.',['إنيدايول','مانوز','فركتوز','تحلل']],
+['2017','وضح أهم مشتقات السكريات الأحادية.','1) منقوصة الأوكسجين (2-دي أوكسي رايبوز).\n2) الأمينية (كلوكوز أمين).\n3) الكحولية (سوربيتول).\n4) الحامضية (حامض الكلوكونيك والكلوكيورونيك).\n5) إسترات الفوسفات.\n6) الكلايكوسيدية.',['أمين','كحول','حامض','فوسف','كلايكوسيد','أوكسجين']],
+['2024 مسائي','ما هي السكريات غير المتجانسة؟ وضحها.','متعددة سكريات تحتوي أكثر من نوع واحد من الوحدات، ولها وظائف تركيبية كما في الأنسجة الرابطة، وقد تحوي مجاميع أمين أو كبريتات أو N-أستيل.\nأمثلة: حامض الهيالورونيك، الهيبارين، البكتين.',['نوع','هيالورونيك','هيبارين','بكتين']],
+['2019 و2016','صنف مع الرسم: حامض الكلوكونيك، حامض السكاريك، السوربيتول.','الكلوكونيك: سكر حامضي (أكسدة C1).\nالسكاريك: سكر حامضي ثنائي الكاربوكسيل (أكسدة C1 و C6).\nالسوربيتول: كحول سكري (اختزال الكلوكوز).\nبالصيغ المفتوحة:\nالكلوكونيك COOH–(CHOH)₄–CH₂OH\nالسكاريك COOH–(CHOH)₄–COOH\nالسوربيتول CH₂OH–(CHOH)₄–CH₂OH',['حامض','كحول','أكسد','اختزال']],
+['2024 و2016','اللاكتوز: سمّه نظامياً وارسمه.','β-D-كالاكتوبايرانوسيل (1←4) α-D-كلوكوبايرانوز.\nسكر ثنائي مختزل لأن C1 في وحدة الكلوكوز حر.',['كالاكتو','كلوكو','4'],D(ald('β-كالاكتوز',Ga,1),ald('α-كلوكوز',G,0))+'آصرة β(1←4)'],
+['2024 مسائي','ارسم السكروز.','α-D-كلوكوبايرانوسيل (1←2) β-D-فركتوفورانوسيد. غير مختزل لأن الكاربونين الأنوميريين مرتبطين.',['كلوكو','فركتو','غير مختزل'],D(ald('α-كلوكوز',G,0),ket('β-فركتوز','LR',1))+'آصرة α1←β2'],
+['2024 و2023 و2016','سمّ وارسم السيلوبايوز، وما المقصود بالمالتوز؟','السيلوبايوز: β-D-كلوكوبايرانوسيل (1←4) β-D-كلوكوبايرانوز، وحدة السليلوز المكررة.\nالمالتوز (سكر الشعير): α-D-كلوكوبايرانوسيل (1←4) α-D-كلوكوبايرانوز، ناتج من تحلل النشأ.',['β','α','سليلوز','نشأ'],D(ald('β-كلوكوز',G,1),ald('β-كلوكوز',G,1))+'السيلوبايوز β(1←4)، والمالتوز نفسه بآصرة α(1←4)'],
+['2021 و2019 و2016','ما هو الرافينوز؟ صنفه وسمّه.','سكر ثلاثي غير مختزل، كثير في البنجر والنباتات الراقية.\nα-D-كالاكتوبايرانوسيل (1←6) α-D-كلوكوبايرانوسيل (1←2) β-D-فركتوفورانوسيد.',['ثلاثي','كالاكتو','كلوكو','فركتو']],
+['2024 و2023','الكايتين: صنفه وارسمه وما وظيفته وموقعه؟','متعدد سكريات متجانس من وحدات N-أستيل-D-كلوكوز أمين بآصرة β(1←4).\nيكوّن الهيكل الخارجي الصلب للحشرات ويحميها.',['متجانس','أستيل','حشر'],D(ald('NAc-كلوكوز أمين',G,1,'NHCOCH₃'),ald('NAc-كلوكوز أمين',G,1,'NHCOCH₃'))+'β(1←4)'],
+['2024 و2023 و2017','حامض الهيالورونيك: التركيب والموقع والوظيفة.','متعدد سكريات مخاطي غير متجانس: حامض الكلوكيورونيك + N-أستيل كلوكوز أمين بآصرة β(1←3).\nلزج جداً، موجود في الأنسجة الرابطة ويعمل كمادة لاصقة (إسمنت) بين الخلايا.',['كلوكيورونيك','أستيل','رابط'],D(ald('حامض الكلوكيورونيك',G,1,0,'COO⁻'),ald('NAc-كلوكوز أمين',G,1,'NHCOCH₃'))+'β(1←3)'],
+['2023 و2024','الإنيولين (أنيولين): صنفه وما وظيفته وموقعه؟','متعدد سكريات متجانس من وحدات D-فركتوز بآصرة β(2←1) (فركتوسان). خازن للطاقة، يوجد في نبات الخرشوف، ويستخدم لتحديد سرعة الترشيح في الكلية.',['فركتوز','خرشوف','كلي']],
+['2024','الدكسترين والنشأ: ما هما؟','الدكسترين: متعدد سكريات من التحلل الجزئي للنشأ أو الكلايكوجين، في البذور النامية، ويستعمل مادة لاصقة.\nالنشأ: أميلوز α(1←4) وأميلوبكتين α(1←4) مع تفرع α(1←6).',['تحلل','أميلوز','أميلوبكتين']],
+['2021','سمّ الأميلوبكتين وصف تركيبه، وصنف الهيبارين.','الأميلوبكتين: سلاسل α-D-كلوكوز بآصرة α(1←4) وتفرع α(1←6).\nالهيبارين: متعدد سكريات مخاطي حامضي غير متجانس فيه مجاميع كبريتات، مانع لتخثر الدم.',['تفرع','كبريت','تخثر']]];
+// اختيارات: الأول هو الصحيح
+const C=[
+['الصيغة العامة للكاربوهيدرات','Cn(H₂O)n','CnH₂n+2','CnHnOn'],
+['متى يكون السكر فعالاً بصرياً؟','عند وجود كاربون غير متماثلة','عند ذوبانه بالماء','عند احتوائه على CH₂OH'],
+['عدد أيزومرات الألدوهكسوز (4 مراكز كيرالية)','16','8','32'],
+['إيبمر الكلوكوز عند C4','الكالاكتوز','المانوز','الفركتوز'],
+['كشف مولش يعتمد على تكوين','الفورفورال أو مشتقه','الأوسازون','الإنيدايول'],
+['كشف سيل يميز','البنتوزات','الهكسوزات فقط','الدهون'],
+['إنزيم الزايميز يحول الكلوكوز إلى','إيثانول و CO₂','حامض اللبنيك','سوربيتول'],
+['اختزال المانوز يعطي','المانيتول','السوربيتول','الكليسرول'],
+['سكر الدم عند الحشرات','التريهالوز','المالتوز','السكروز'],
+['تفرع الكلايكوجين يحدث كل','8 إلى 12 وحدة','24 إلى 30 وحدة','100 وحدة'],
+['الأواصر في السليلوز','β(1←4)','α(1←4)','α(1←6)'],
+['لون النشأ مع اليود','أزرق','أصفر','أخضر']];
+// كتابية من الملزمة
+const W=[
+['عدد وظائف الكاربوهيدرات.','مصدر طاقة (كلوكوز)، خزن الطاقة (نشأ، كلايكوجين)، وحدات تركيبية لجدار الخلية (سليلوز)، وتدخل في تكوين مركبات أخرى كالأحماض النووية.',['طاقة','خزن','جدار','نووي']],
+['ما هو المزيج الراسيمي؟ ولماذا ليست له فعالية بصرية؟','مزيج بكميات متساوية من المتماثلين الصوريين (D و L)، فيلغي دوران أحدهما دوران الآخر.',['متساوي','يلغي']],
+['ما هو الهيمي أستال؟','مركب ناتج من تفاعل مجموعة الكاربونيل مع OH داخل السلسلة نفسها، فتتكون كاربون غير متماثلة جديدة.',['كاربونيل','OH','متماثل']],
+['ما هو الأوسازون؟','ناتج تفاعل السكر مع فنيل هيدرازين. سهل التبلور، له درجة انصهار مميزة وأشكال بلورية معينة.',['هيدرازين','تبلور','انصهار']],
+['لماذا يختزل اللاكتوز محلول بندكت؟','لأن C1 الأنوميري في وحدة الكلوكوز يحمل OH حرة (مجموعة ألديهايد كامنة).',['حر','أنوميري']],
+['ما الفرق بين النشأ والدكستران؟','الدكستران من α-D-كلوكوز في الخمائر والبكتريا، أواصره الرئيسية α(1←6)، ويستعمل محلوله بديلاً لبلازما الدم. النشأ نباتي وأواصره الرئيسية α(1←4).',['6','بلازما','4']]];
+const tabs=['أسئلة السنوات','اختيارات','كتابية'];let t=0,done={},ok=0;
+const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064B-\u0652]/g,'').toLowerCase();
+const el=(h,c='c')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;list.appendChild(d);return d};
+function show(n){t=n;list.innerHTML='';done={};ok=0;score.textContent='';
+[...document.querySelectorAll('nav button')].forEach((b,i)=>b.className=i==n?'on':'');
+if(n==1)C.forEach(([q,...o],i)=>{const d=el(`<div class="q">${i+1}. ${q}</div>`);
+const s=[0,1,2].sort(()=>Math.random()-.5),bs=s.map(k=>{const b=document.createElement('button');b.className='o';b.dir='auto';b.textContent=o[k];d.appendChild(b);return b});
+bs.forEach((b,j)=>b.onclick=()=>{if(done[i])return;done[i]=1;if(s[j]==0)ok++;else b.classList.add('w');bs[s.indexOf(0)].classList.add('r');score.textContent=`صحيح ${ok} من ${Object.keys(done).length}`})});
+else (n==0?E:W.map(w=>['من الملزمة',...w])).forEach(([y,q,a,k,draw],i)=>{
+const d=el(`<div class="y">${y}</div><div class="q">${i+1}. ${q}</div><textarea placeholder="اكتب جوابك هنا"></textarea><button>شوف الجواب</button><div class="a" hidden></div>`);
+const[ta,b,an]=[d.querySelector('textarea'),d.querySelector('button'),d.querySelector('.a')];
+b.onclick=()=>{const u=norm(ta.value),miss=k.filter(w=>!u.includes(norm(w)));
+const fb=u.trim()?`ذكرت ${k.length-miss.length} من ${k.length} كلمات مهمة${miss.length?'. ناقصك: '+miss.join('، '):'، ممتاز'}\n`:'';
+an.innerHTML=`<b>${fb}</b>${a}${draw?'<br>'+draw:''}`;an.hidden=false}})}
+tabs.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>show(i);document.querySelector('nav').appendChild(b)});show(0);
+</script></body></html>

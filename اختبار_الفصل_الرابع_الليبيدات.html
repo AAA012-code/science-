@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسئلة الفصل الرابع: الليبيدات</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;margin:0;padding:20px;line-height:1.8}
+.container{max-width:850px;margin:auto}
+header{text-align:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 8px 25px rgba(99,102,241,.4)}
+.author{font-size:1.1rem;font-weight:bold;color:#fef08a;margin-bottom:8px}
+header h1{margin:0;font-size:1.6rem}header p{margin:8px 0 0;font-size:.95rem}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:#1e293b;border:2px solid #334155;border-radius:12px;padding:10px 18px;font-weight:bold}
+.stat span{color:#38bdf8;font-size:1.1rem}
+.question,.essay-card{background:#1e293b;border:2px solid #334155;border-radius:14px;padding:18px;margin-bottom:16px;transition:all .3s}
+.question.correct{border-color:#22c55e;background:#052e16}.question.wrong{border-color:#ef4444;background:#450a0a}
+.q-text,.essay-q{font-weight:bold;font-size:1.05rem;margin-bottom:12px}
+.q-num{display:inline-block;background:#6366f1;color:white;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;margin-left:8px;font-size:.9rem}
+.year-badge,.source-badge{display:inline-block;font-size:.75rem;font-weight:bold;padding:2px 10px;border-radius:20px;margin-right:6px;vertical-align:middle}
+.year-badge{background:#f59e0b;color:#1e293b}.source-badge{background:#64748b;color:#e2e8f0}
+.option{display:block;width:100%;text-align:right;background:#334155;color:#e2e8f0;border:2px solid #475569;border-radius:10px;padding:12px 16px;margin-bottom:8px;cursor:pointer;font-size:.98rem;font-family:inherit;transition:all .2s}
+.option:hover:not(:disabled){background:#475569;border-color:#6366f1}.option:disabled{cursor:default}
+.option.correct-answer{background:#16a34a;border-color:#22c55e;color:white;font-weight:bold}
+.option.wrong-answer{background:#dc2626;border-color:#ef4444;color:white;font-weight:bold}
+.feedback{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:.93rem;display:none}
+.feedback.show{display:block}.feedback.ok{background:#052e16;border-right:4px solid #22c55e}.feedback.no{background:#450a0a;border-right:4px solid #ef4444}
+.controls{text-align:center;margin:24px 0}.btn,.essay-toggle-btn{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;border:0;padding:12px 24px;border-radius:12px;font-size:1rem;font-weight:bold;cursor:pointer;font-family:inherit}
+.section-title{text-align:center;margin:40px 0 20px;font-size:1.3rem;color:#fef08a;border-bottom:2px solid #334155;padding-bottom:12px}
+.essay-card.open{border-color:#6366f1;background:#1e1b4b}.essay-answer{display:none;margin-top:14px;padding-top:14px;border-top:2px dashed #475569}
+.essay-card.open .essay-answer{display:block}.essay-answer p{margin:0;color:#cbd5e1;line-height:1.9}
+button:focus-visible{outline:3px solid #fef08a;outline-offset:3px}
+@media(max-width:480px){body{padding:12px}.stat{padding:9px 12px}header h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="author">إعداد وتصميم الأستاذ سجاد علاء</div>
+<h1>🧪 أسئلة الفصل الرابع: الليبيدات</h1>
+<p>اضغط على الجواب الصحيح وراح يتصحح فوراً</p>
+</header>
+<div class="stats">
+<div class="stat">الدرجة: <span id="score">0</span></div>
+<div class="stat">محلولة: <span id="answered">0</span> / <span id="total">0</span></div>
+<div class="stat">النسبة: <span id="percent">0%</span></div>
+</div>
+<div id="quiz"></div>
+<div id="result" class="question" hidden style="text-align:center"></div>
+<div class="controls"><button class="btn" id="reset" type="button">🔄 إعادة المحاولة</button></div>
+<h2 class="section-title">📝 الأسئلة المقالية</h2>
+<div class="controls"><button class="btn" id="toggleAll" type="button">👁️ إظهار كل الأجوبة</button></div>
+<div id="essay"></div>
+</div>
+<script>
+const questions = [
+{q:"سيراميد يصنف ضمن:",year:"2019 / 2024",options:["الدهون الإسفنجية","الفوسفوليبيدات","الدهون السكرية","الستيرويدات"],correct:0,explain:"السيراميد = سفنجوسين + حمض دهني، وهو أبسط الدهون الإسفنجية."},
+{q:"سيريبروسيد يصنف ضمن:",year:"2024",options:["الفوسفوليبيدات","الدهون السكرية","الدهون الإسفنجية","الشموع"],correct:1,explain:"السيريبروسيد = سيراميد + جزيئة سكر، فهو من الدهون السكرية."},
+{q:"الليسيثين هو نفسه:",year:"2023 / 2024",options:["فوسفاتيديل إيثانول أمين","فوسفاتيديل سيرين","فوسفاتيديل كولين","سفنجومايلين"],correct:2,explain:"فوسفاتيديل كولين (الليسيثين)، أما السيفالين فهو فوسفاتيديل إيثانول أمين."},
+{q:"مايرسيل بالمتيت هو أحد مكونات:",year:"2015 / 2019",options:["الشموع","الفوسفوليبيدات","الستيرويدات","الدهون السكرية"],correct:0,explain:"الشموع = حمض دهني + كحول أحادي الهيدروكسيل طويل السلسلة، ومايرسيل بالمتيت من مكونات شمع العسل."},
+{q:"البروستاگلاندينات مشتقة من:",year:"2023",options:["كوليسترول","حمض دهني غير مشبع فيه حلقة خماسية","سفنجوسين","تربينات"],correct:1,explain:"تتكون من حمض دهني غير مشبع فيه حلقة خماسية، وتعمل كوسطيات أو هرمونات موضعية."},
+{q:"عند التصبن (الدهن + NaOH) ينتج:",year:"2023",options:["أكرولين + ماء","گليسيرول + أملاح الأحماض الدهنية (صابون)","أحماض دهنية حرة فقط","كحول + حمض"],correct:1,explain:"التصبن: تحلل الدهن بالقاعدة إلى گليسيرول وأملاح الأحماض الدهنية وهي الصابون."},
+{q:"الأكرولين يتكون عند تسخين الگليسيرول مع:",source:"من الملخص",options:["NaOH","KHSO4","HCl","H2SO4 مركز"],correct:1,explain:"الكشف عن الدهون: الگليسيرول + KHSO4 يعطي الأكرولين ذي الرائحة الخانقة المميزة."},
+{q:"سبب كون الزيوت سائلة بدرجة حرارة الغرفة:",source:"من الملخص",options:["لاحتوائها على أحماض دهنية مشبعة","لاحتوائها على أحماض غير مشبعة بشكل cis منحنٍ","لارتفاع وزنها الجزيئي","لاحتوائها على كحولات"],correct:1,explain:"الأحماض غير المشبعة تعطي شكل cis منحنياً فتقل قوة التراص، بينما الشحوم المشبعة غالباً صلبة."},
+{q:"عدد التصبن هو:",year:"2016 / 2023",options:["عدد مجموعات الكربوكسيل","تقدير متوسط الوزن الجزيئي للدهن","عدد ذرات الكاربون","درجة حرارة الانصهار"],correct:1,explain:"يستخدم لتقدير متوسط الوزن الجزيئي للدهن."},
+{q:"أي مركب يدخل في تركيب غلاف الخلايا العصبية (المايلين)؟",year:"2023",options:["الليسيثين","السفنجومايلين","السيريبروسيد","الكوليسترول فقط"],correct:1,explain:"السفنجومايلين مهم لغلاف المايلين العازل للألياف العصبية."},
+{q:"أي بروتين دهني له أعلى كثافة؟",source:"من الملخص",options:["VLDL","LDL","HDL","الكايلوميكرون"],correct:2,explain:"HDL أعلى البروتينات الدهنية كثافة."},
+{q:"أي مركب يعد وسطياً لتكوين الكوليسترول؟",source:"من الملخص",options:["β-كاروتين","السكوالين","الأرگوسترول","الليسوليسيثين"],correct:1,explain:"السكوالين من المركبات الوسطية لتكوين الكوليسترول."},
+{q:"الأرگوسترول مركب وسطي لـ:",source:"من الملخص",options:["فيتامين A","فيتامين D","فيتامين E","فيتامين K"],correct:1,explain:"الأرگوسترول مركب وسطي لفيتامين D."},
+{q:"تتركب الأملاح الصفراوية من حمض كوليك + :",source:"من الملخص",options:["گليسيرول","كوليسترول","گلايسين أو تاورين","سفنجوسين"],correct:2,explain:"ترتبط الأحماض الصفراوية بالگلايسين أو التاورين."},
+{q:"سبب الموت بعد لسعة الأفعى بحسب الملخص:",year:"2023",options:["تخثر الدم","فوسفوليبيز A2 ينتج ليسوليسيثين المحلل لكريات الدم الحمراء","هبوط السكر","تلف الكبد"],correct:1,explain:"بحسب الملخص، ينتج إنزيم فوسفوليبيز A2 ليسوليسيثين الذي يحلل كريات الدم الحمراء."},
+{q:"أي فوسفوليبيد يشترك في عملية تخثر الدم؟",source:"من الملخص",options:["الليسيثين","السفنجومايلين","السيفالين (فوسفاتيديل إيثانول أمين)","السيريبروسيد"],correct:2,explain:"السيفالين (فوسفاتيديل إيثانول أمين) يشترك في عملية تخثر الدم."}
+];
+const essayQuestions = [
+{q:"ما هي الدهون (الليبيدات)؟ وما وظائفها الرئيسية؟",year:"2016 / 2015",answer:"مركبات ذات طبيعة دهنية تذوب في المذيبات العضوية وتقل ذوبانيتها في الماء. من وظائفها: مصدر مركز للطاقة، خزن الطاقة في الأنسجة الدهنية، مكون أساسي لأغشية الخلايا، عزل حراري وحماية، عازل كهربائي لنقل السيالات العصبية، ومركبات أولية لبعض الفيتامينات والهرمونات والأملاح الصفراوية."},
+{q:"عدد أصناف الليبيدات مع ذكر فائدة كل صنف.",year:"2016",answer:"1) الدهون المتعادلة (طاقة). 2) الفوسفوليبيدات (أغشية الخلايا). 3) الدهون الإسفنجية (غلاف الأعصاب). 4) الدهون السكرية (الأغشية والتمييز الخلوي). 5) الدهون البروتينية (نقل الدهون في الدم). 6) الشموع (حماية الأسطح). 7) الستيرويدات (هرمونات، كوليسترول، أملاح صفراوية). 8) التربينات (وسطيات وفيتامينات وأصبغة)."},
+{q:"ما هي الدهون القابلة للتصبن والدهون غير القابلة للتصبن؟ مع أمثلة.",year:"2023 / 2024",extra:"يتكرر",answer:"القابلة للتصبن: تحتوي على أحماض دهنية فتتفاعل مع القاعدة وتعطي صابون، مثل الدهون المتعادلة والفوسفوليبيدات والإسفنجية والشموع. غير القابلة للتصبن: لا تحتوي على أحماض دهنية مرتبطة بأستر، مثل الستيرويدات والتربينات."},
+{q:"ما هي الدهون (الليبيدات) البروتينية؟ وضحها.",year:"2023 / 2024",extra:"يتكرر",answer:"مركبات من دهن + بروتين، وهي في بلازما الدم. تنقل الدهون من الأمعاء والكبد إلى الأنسجة. تصنف بحسب الكثافة: HDL وLDL وVLDL والكايلوميكرون. كلما زاد المحتوى الدهني قلت الكثافة."},
+{q:"وضح خطوات الأكسدة الفوقية للدهون والتأثيرات الضارة ومضادات الأكسدة.",year:"2023",answer:"تحدث بوجود الأوكسجين على الحمض الدهني غير المشبع فتتكون جذور حرة (ROO•, RO•, OH•) ثم بيروكسيد ثم ديهايدات وكيتونات برائحة كريهة. يحد منها فيتامين E وفيتامين C واليوريت. تأثيراتها: تلف الأنسجة والالتهابات والشيخوخة وقد ترتبط بزيادة خطر بعض الأمراض."},
+{q:"وضح بالتفصيل أهم تفاعلات الدهون.",year:"2017",answer:"1) التصبن: الدهن + قاعدة ينتج گليسيرول + صابون. 2) الكشف بالأكرولين: الگليسيرول + KHSO4. 3) التزنخ (التحلل المائي بالإنزيمات أو الأكسدة الذاتية). 4) التحلل بالإنزيمات: الليبيز يعطي گليسيرول + أحماض دهنية حرة."},
+{q:"ما هي طرق تحليل الليبيدات؟",year:"2023",answer:"تستخدم تقنيات كروماتوگرافيا الغاز السائل وكروماتوگرافيا الطبقة الرقيقة للأغراض التحليلية لأنواع الليبيدات."},
+{q:"ما موقع ووظيفة: سفنجومايلين، سيفالين، بروستاگلاندين؟",year:"2023 / 2024",answer:"السفنجومايلين: في غلاف الخلايا العصبية، عازل للألياف العصبية. السيفالين: يوجد في الأنسجة ويشترك في تخثر الدم. البروستاگلاندين: في معظم الأنسجة، يعمل كوسيط أو هرمون موضعي لعمليات حيوية متنوعة."},
+{q:"ما هي الستيرويدات؟ وضحها.",year:"2024",answer:"مشتقات للهيدروكربون الحلقي، تشتمل على هرمونات الستيرويد، ومركبات الستيرول (كوليسترول، لانوستيرول، أرگوستيرول)، وأملاح الصفراء. تتركب من نواة الستيرويد (بيرهيدروسايكلوبنتانو فينانثرين) وهي غير قابلة للتصبن."},
+{q:"صنف المركبات إلى أصنافها الرئيسية: سيراميد، كوليسترول، تربينات، بروستاگلاندين، سيريبروسيد، ليسيثين.",year:"2019 / 2024",answer:"سيراميد: دهون إسفنجية. كوليسترول: ستيرويدات. تربينات: مشتقات الإيزوبرين. بروستاگلاندين: مشتق من حمض دهني. سيريبروسيد: دهون سكرية. ليسيثين: فوسفوليبيدات."}
+];
+let answered=0,score=0;
+function updateStats(){document.getElementById('score').textContent=score;document.getElementById('answered').textContent=answered;document.getElementById('percent').textContent=Math.round(answered/questions.length*100)+'%';}
+function renderQuiz(){const box=document.getElementById('quiz');box.innerHTML='';answered=0;score=0;questions.forEach((q,i)=>{const card=document.createElement('section');card.className='question';card.id='q'+i;const title=document.createElement('div');title.className='q-text';const badge=q.year?'<span class="year-badge">'+q.year+'</span>':q.source?'<span class="source-badge">'+q.source+'</span>':'';title.innerHTML='<span class="q-num">'+(i+1)+'</span> '+q.q+' '+badge;card.appendChild(title);q.options.forEach((opt,j)=>{const btn=document.createElement('button');btn.type='button';btn.className='option';btn.textContent=opt;btn.addEventListener('click',()=>selectAnswer(i,j));card.appendChild(btn);});const fb=document.createElement('div');fb.className='feedback';fb.id='fb'+i;card.appendChild(fb);box.appendChild(card);});document.getElementById('total').textContent=questions.length;document.getElementById('result').hidden=true;updateStats();}
+function selectAnswer(i,j){const q=questions[i],card=document.getElementById('q'+i),buttons=card.querySelectorAll('.option'),fb=document.getElementById('fb'+i);buttons.forEach((b,k)=>{b.disabled=true;if(k===q.correct)b.classList.add('correct-answer');if(k===j&&j!==q.correct)b.classList.add('wrong-answer');});if(j===q.correct){card.classList.add('correct');score++;fb.className='feedback ok show';fb.textContent='✅ صحيح! '+q.explain;}else{card.classList.add('wrong');fb.className='feedback no show';fb.textContent='❌ خطأ. '+q.explain;}answered++;updateStats();if(answered===questions.length){const r=document.getElementById('result');r.hidden=false;r.innerHTML='<h3>🎉 اكتمل الاختبار</h3><p>درجتك: '+score+' من '+questions.length+' ('+Math.round(score/questions.length*100)+'%)</p><p>'+(score>=14?'ممتاز جداً!':score>=10?'أحسنت، استمر بالمراجعة.':'راجع الإجابات وحاول مرة ثانية.')+'</p>';}}
+function renderEssay(){const box=document.getElementById('essay');box.innerHTML='';essayQuestions.forEach((q,i)=>{const card=document.createElement('section');card.className='essay-card';card.id='essay'+i;const title=document.createElement('div');title.className='essay-q';title.innerHTML='<span class="q-num">'+(i+17)+'</span> '+q.q+' <span class="year-badge">'+q.year+(q.extra?' · '+q.extra:'')+'</span>';card.appendChild(title);const btn=document.createElement('button');btn.type='button';btn.className='essay-toggle-btn';btn.textContent='👁️ أظهر الجواب';btn.addEventListener('click',()=>toggleEssay(i));card.appendChild(btn);const ans=document.createElement('div');ans.className='essay-answer';const p=document.createElement('p');p.textContent=q.answer;ans.appendChild(p);card.appendChild(ans);box.appendChild(card);});}
+function toggleEssay(i){const card=document.getElementById('essay'+i),open=card.classList.toggle('open');card.querySelector('button').textContent=open?'🙈 اخفِ الجواب':'👁️ أظهر الجواب';}
+document.getElementById('reset').addEventListener('click',renderQuiz);
+document.getElementById('toggleAll').addEventListener('click',()=>{const cards=[...document.querySelectorAll('.essay-card')],open=cards.some(c=>!c.classList.contains('open'));cards.forEach(c=>{c.classList.toggle('open',open);c.querySelector('button').textContent=open?'🙈 اخفِ الجواب':'👁️ أظهر الجواب';});document.getElementById('toggleAll').textContent=open?'🙈 إخفاء كل الأجوبة':'👁️ إظهار كل الأجوبة';});
+renderQuiz();renderEssay();
+</script>
+</body>
+</html>

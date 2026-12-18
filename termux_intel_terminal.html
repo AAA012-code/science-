@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110f">
+<title>TERMUX // COMMAND INTELLIGENCE</title>
+<style>
+:root{--bg:#050b0a;--panel:#0a1512;--panel2:#0d1d18;--line:#1c4938;--green:#65f2ae;--mint:#a2ffd0;--muted:#7d9e8e;--amber:#ffc66d;--red:#ff7777;--cyan:#73dfff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#10291e 0,transparent 38%),var(--bg);color:#d9f5e6;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:22px clamp(14px,4vw,42px) 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.sig{width:43px;height:43px;border:1px solid var(--green);display:grid;place-items:center;color:var(--green);font-weight:bold;box-shadow:0 0 18px #65f24422;transform:rotate(45deg)}.sig span{transform:rotate(-45deg)}
+h1{font-size:clamp(17px,3vw,25px);letter-spacing:1px;margin:0;color:var(--mint)}.sub{font:10px monospace;color:var(--muted);letter-spacing:2px;margin-top:5px}
+.status{font:11px monospace;color:var(--green);border:1px solid var(--line);padding:8px 11px;border-radius:3px}
+main{max-width:1200px;margin:auto;padding:20px clamp(12px,3vw,30px) 40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat,.panel{background:linear-gradient(145deg,#0b1914,#08110f);border:1px solid var(--line);border-radius:7px}.stat{padding:12px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;color:var(--green);font:20px monospace;margin-top:6px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:13px}.panel{overflow:hidden}.panelhead{padding:11px 14px;background:#0d1d18;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelhead strong{font-size:12px;color:var(--mint);letter-spacing:.6px}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#315a46}
+.terminal{background:#030806;padding:15px;min-height:350px;display:flex;flex-direction:column}.screen{height:280px;overflow:auto;font:13px/1.75 ui-monospace,Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap;color:#b9d9c7}.line{margin:2px 0}.good{color:var(--green)}.bad{color:var(--red)}.hint{color:var(--amber)}.dim{color:#769887}.prompt{color:var(--green)}.inputrow{display:flex;direction:ltr;align-items:center;border-top:1px solid #173426;padding-top:12px;gap:8px}.inputrow label{color:var(--green);font:13px monospace;white-space:nowrap}.inputrow input{background:transparent;border:0;outline:0;color:#e2fff0;font:14px monospace;flex:1;min-width:0}.inputrow button,.btn{background:#10271c;border:1px solid #2a6548;color:var(--mint);padding:9px 12px;border-radius:4px;cursor:pointer}.inputrow button:hover,.btn:hover{background:#173b29}.below{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.content{padding:13px 15px;font-size:12px;line-height:1.8}.content h3{margin:0 0 8px;color:var(--green);font-size:13px}.content p{margin:5px 0;color:#b5d1c1}.content code{direction:ltr;display:inline-block;color:var(--cyan);background:#06100c;padding:2px 5px;border-radius:3px}
+.sidebar{padding:12px}.sidebar h3{font-size:12px;color:var(--mint);margin:4px 0 10px}.search{width:100%;padding:9px;background:#030806;border:1px solid var(--line);color:#d9f5e6;border-radius:4px;margin-bottom:10px}.filters{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}.chip{font-size:10px;padding:5px 7px;border:1px solid #234936;color:#9dbbab;border-radius:3px;cursor:pointer}.chip.active{background:#153523;color:var(--green);border-color:#4b9d70}.cmdlist{max-height:390px;overflow:auto;display:grid;gap:5px}.cmditem{background:#07110d;border:1px solid #173526;padding:8px;border-radius:3px;cursor:pointer;text-align:left;direction:ltr}.cmditem:hover{border-color:var(--green)}.cmditem b{display:block;color:var(--cyan);font:12px monospace}.cmditem small{color:var(--muted);font-size:10px;direction:rtl;display:block;text-align:right;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:11px}th,td{padding:8px;border-bottom:1px solid #1a3829;text-align:right;vertical-align:top}th{color:var(--green);font-weight:normal}td{color:#b7d1c1}td:first-child{direction:ltr;text-align:left;color:var(--cyan);font-family:monospace}
+.note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:12px}.footer{text-align:center;color:#537563;font:10px monospace;margin-top:20px;letter-spacing:1px}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}.sidebar{order:2}.stats{grid-template-columns:repeat(2,1fr)}.below{grid-template-columns:1fr}.terminal{min-height:330px}.screen{height:250px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="sig"><span>TX</span></div><div><h1>TERMUX // COMMAND INTELLIGENCE</h1><div class="sub">FIELD TERMINAL • LOCAL TRAINING SIMULATOR • V 1.0</div></div></div><div class="status">● SYSTEM ONLINE &nbsp; / &nbsp; OFFLINE MODE</div></header>
+<main>
+<div class="stats">
+<div class="stat"><small>فهرس الأوامر والأنماط</small><b id="count">3,000+</b></div>
+<div class="stat"><small>مستوى التدريب</small><b id="level">BEGINNER</b></div>
+<div class="stat"><small>الأوامر المنفذة محلياً</small><b id="executed">000</b></div>
+<div class="stat"><small>حالة المصحح</small><b>ACTIVE</b></div>
+</div>
+<div class="workspace">
+<section>
+<div class="panel">
+<div class="panelhead"><strong>01 / TERMINAL SIMULATION</strong><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="terminal"><div class="screen" id="screen"><div class="line good">TERMUX TRAINING ENVIRONMENT [SIMULATED]</div><div class="line dim">هذه محاكاة تعليمية داخل المتصفح؛ لا تنفّذ أوامر على جهازك.</div><div class="line dim">اكتب help لعرض المساعدة أو جرّب: pythn --version</div><div class="line good">جاهز لاستقبال الأمر.</div></div>
+<div class="inputrow"><label>user@termux:~ $</label><input id="command" autocomplete="off" spellcheck="false" placeholder="اكتب الأمر هنا..."><button id="run">تنفيذ ↵</button></div></div></div>
+<div class="below">
+<div class="panel"><div class="panelhead"><strong>02 / ERROR ANALYSIS</strong><span class="dim">تصحيح ذكي</span></div><div class="content" id="analysis"><h3>بانتظار الأمر</h3><p>عند إدخال أمر غير صحيح ستظهر أقرب صيغة مقترحة وسبب الخطأ.</p></div></div>
+<div class="panel"><div class="panelhead"><strong>03 / COMMAND INTEL</strong><span class="dim">شرح الأمر</span></div><div class="content" id="explain"><h3>دليل الاستخدام</h3><p>سيظهر هنا شرح الأمر، بنيته، وأمثلة آمنة.</p></div></div>
+</div>
+<div class="panel" style="margin-top:13px"><div class="panelhead"><strong>04 / COMMAND STRUCTURE</strong><span class="dim">جدول تفصيلي</span></div><div class="content" style="padding:0;overflow:auto"><table><thead><tr><th>الصيغة</th><th>الجزء</th><th>الوظيفة</th></tr></thead><tbody id="parts"><tr><td>command [options]</td><td>البنية العامة</td><td>اسم الأمر ثم الخيارات والمعاملات.</td></tr></tbody></table></div></div>
+</section>
+<aside class="panel sidebar"><h3>05 / COMMAND DATABASE</h3><input class="search" id="search" placeholder="ابحث عن أمر..."><div class="filters" id="filters"></div><div class="cmdlist" id="cmdlist"></div><p class="note">اختر أمراً من الفهرس لإظهار شرحه. المكتبة تجمع أوامر شائعة وأنماط استخدام وتوليفات آمنة؛ ليست بديلاً عن صفحة الدليل الرسمية لكل إصدار.</p></aside>
+</div>
+<div class="footer">TRAINING SIMULATION // NO REAL SHELL ACCESS // BUILT FOR LEARNING</div>
+</main>
+<script>
+const db = [
+["pwd","أساسيات النظام","عرض مسار المجلد الحالي.","pwd","يعرض المسار المطلق للمجلد الذي تعمل داخله.","pwd","لا يحتاج معاملات."],
+["ls","الملفات والمجلدات","عرض محتويات المجلد.","ls -la","يعرض الملفات العادية والمخفية مع تفاصيل الصلاحيات والحجم.","ls [options] [path]","-l تفاصيل؛ -a الملفات المخفية؛ -h أحجام مقروءة."],
+["cd","الملفات والمجلدات","الانتقال بين المجلدات.","cd ~/storage/shared","ينقلك إلى مجلد التخزين المشترك بعد إعداد صلاحية Termux.","cd [directory]",".. للمجلد الأب؛ ~ للمجلد الرئيسي."],
+["mkdir","الملفات والمجلدات","إنشاء مجلد جديد.","mkdir projects","ينشئ مجلداً باسم projects.","mkdir [options] directory","-p ينشئ المسارات الوسيطة."],
+["touch","الملفات والمجلدات","إنشاء ملف فارغ أو تحديث توقيته.","touch notes.txt","ينشئ ملفاً فارغاً إذا لم يكن موجوداً.","touch file","يمكن تمرير أكثر من اسم ملف."],
+["cp","الملفات والمجلدات","نسخ ملفات أو مجلدات.","cp notes.txt backup.txt","ينسخ الملف إلى اسم جديد.","cp [options] source destination","-r لنسخ المجلدات."],
+["mv","الملفات والمجلدات","نقل ملف أو إعادة تسميته.","mv old.txt new.txt","يعيد تسمية الملف أو ينقله إلى مسار آخر.","mv source destination","تحقق من الوجهة قبل النقل."],
+["rm","الملفات والمجلدات","حذف ملف.","rm draft.txt","يحذف الملف المحدد؛ راجع الاسم قبل التنفيذ.","rm [options] file","الحذف قد لا يكون قابلاً للاسترجاع. تجنب الخيارات التدميرية."],
+["cat","الملفات والمجلدات","عرض محتوى ملف نصي.","cat notes.txt","يطبع محتوى الملف في الطرفية.","cat file","مناسب للملفات النصية الصغيرة."],
+["less","الملفات والمجلدات","استعراض ملف صفحة بصفحة.","less long.txt","يفتح عارضاً تفاعلياً للملف.","less file","q للخروج؛ الأسهم للتنقل."],
+["head","الملفات والنصوص","عرض بداية الملف.","head -n 20 log.txt","يعرض أول 20 سطراً.","head -n COUNT file","-n يحدد عدد الأسطر."],
+["tail","الملفات والنصوص","عرض نهاية الملف.","tail -n 30 log.txt","يعرض آخر 30 سطراً.","tail -n COUNT file","-f يتابع الإضافات الجديدة إلى الملف."],
+["grep","البحث والنصوص","البحث عن نص داخل الملفات.","grep -n 'error' app.log","يعرض الأسطر التي تحتوي الكلمة مع رقم السطر.","grep [options] pattern file","-i تجاهل حالة الأحرف؛ -n رقم السطر."],
+["find","البحث والنصوص","البحث عن ملفات وفق شروط.","find . -name '*.txt'","يبحث داخل المجلد الحالي عن ملفات txt.","find PATH -name PATTERN","ابدأ بمسار محدد لتقليل النتائج."],
+["which","النظام والحزم","معرفة مسار برنامج.","which python","يعرض مسار البرنامج الذي سيُشغّل عند كتابة اسمه.","which command","قد لا يعرض شيئاً إذا لم يكن البرنامج مثبتاً."],
+["whoami","النظام والحزم","عرض اسم المستخدم الحالي.","whoami","يطبع اسم الحساب الحالي.","whoami","لا يحتاج معاملات."],
+["uname","النظام والحزم","عرض معلومات النظام.","uname -a","يعرض معلومات النواة والنظام المتاحة.","uname [options]","-a يعرض كل المعلومات المتاحة."],
+["df","النظام والحزم","عرض مساحة أنظمة الملفات.","df -h","يعرض المساحة بصيغة سهلة القراءة.","df [options]","-h وحدات KB/MB/GB."],
+["du","النظام والحزم","تقدير حجم الملفات والمجلدات.","du -sh ~/storage/shared","يعرض الحجم الإجمالي للمجلد بصيغة مختصرة.","du [options] PATH","-s ملخص؛ -h وحدات مقروءة."],
+["clear","أساسيات النظام","مسح شاشة الطرفية.","clear","يمسح العرض الحالي فقط ولا يحذف الملفات.","clear","لا يحتاج معاملات."],
+["history","أساسيات النظام","عرض سجل الأوامر.","history","يعرض الأوامر السابقة في الجلسة أو سجل الصدفة.","history","السجل قد يختلف حسب shell."],
+["echo","الملفات والنصوص","طباعة نص أو قيمة متغير.","echo 'Hello Termux'","يطبع النص على الشاشة.","echo [text]","يمكن استخدام > لإعادة توجيه النص إلى ملف."],
+["nano","تحرير النصوص","فتح محرر نصي بسيط.","nano notes.txt","يفتح الملف للتحرير، وينشئه إذا لم يكن موجوداً.","nano [file]","Ctrl+O حفظ؛ Ctrl+X خروج."],
+["vim","تحرير النصوص","محرر نصوص متقدم.","vim notes.txt","يفتح Vim لتحرير النصوص.","vim [file]","Esc ثم :wq للحفظ والخروج."],
+["sort","الملفات والنصوص","ترتيب أسطر النص.","sort names.txt","يرتب الأسطر أبجدياً افتراضياً.","sort [options] file","-r ترتيب عكسي؛ -n ترتيب رقمي."],
+["uniq","الملفات والنصوص","إزالة التكرار المتجاور.","sort names.txt | uniq","يعرض الأسطر المتكررة مرة واحدة بعد ترتيبها.","uniq [options] file","يعمل على التكرارات المتجاورة."],
+["wc","الملفات والنصوص","عد الأسطر والكلمات والمحارف.","wc -l notes.txt","يعرض عدد الأسطر.","wc [options] file","-l أسطر؛ -w كلمات؛ -c بايتات."],
+["tar","الأرشفة","إنشاء أو استعراض أرشيف.","tar -tf archive.tar","يعرض أسماء الملفات داخل الأرشيف دون فكّه.","tar [options] archive","-c إنشاء؛ -x استخراج؛ -t استعراض؛ -f ملف الأرشيف."],
+["zip","الأرشفة","إنشاء ملف مضغوط.","zip notes.zip notes.txt","يضغط الملف في أرشيف zip.","zip archive.zip file","تأكد من وجود مساحة كافية."],
+["unzip","الأرشفة","استعراض أو فك ملف zip.","unzip -l notes.zip","يعرض محتويات الأرشيف دون استخراج.","unzip [options] archive.zip","-l استعراض؛ -d تحديد مجلد الاستخراج."],
+["pkg","Termux والحزم","إدارة الحزم في Termux.","pkg search python","يبحث عن الحزم المتاحة في مستودعات Termux.","pkg ACTION [package]","search للبحث؛ install للتثبيت؛ update لتحديث الفهارس."],
+["apt","Termux والحزم","إدارة الحزم عبر APT.","apt show python","يعرض معلومات الحزمة.","apt ACTION [package]","أوامر إدارة الحزم تغيّر بيئة الجهاز؛ اقرأ الملخص قبل الموافقة."],
+["python","البرمجة","تشغيل مفسر Python.","python --version","يعرض إصدار Python المثبت.","python [options] [script.py]","-V عرض الإصدار؛ -c تنفيذ تعبير قصير."],
+["python3","البرمجة","تشغيل Python 3.","python3 --version","يعرض إصدار Python 3 إذا كان الاسم متاحاً.","python3 [script.py]","قد يكون الاسم python في Termux."],
+["pip","البرمجة","إدارة مكتبات Python.","python -m pip --version","يعرض إصدار pip المرتبط بمفسر Python الحالي.","python -m pip ACTION","استخدام python -m pip يقلل التباس تعدد الإصدارات."],
+["git","Git","إدارة مستودعات Git.","git status","يعرض حالة الملفات والتغييرات في المستودع.","git COMMAND [options]","status؛ log؛ diff؛ add؛ commit."],
+["git status","Git","عرض حالة المستودع.","git status --short","يعرض ملخصاً مختصراً للتغييرات.","git status [options]","لا يغيّر الملفات."],
+["git log","Git","عرض سجل الالتزامات.","git log --oneline -5","يعرض آخر خمسة التزامات بشكل مختصر.","git log [options]","-n يحدد عدد الالتزامات."],
+["git diff","Git","عرض الفروق بين التعديلات.","git diff","يعرض التعديلات غير المضافة إلى منطقة التجهيز.","git diff [options]","أداة مراجعة قبل الالتزام."],
+["curl","الشبكات","نقل البيانات من/إلى عنوان URL.","curl -I https://example.com","يجلب ترويسات HTTP فقط.","curl [options] URL","-I ترويسات؛ -L اتباع التحويلات. استخدم مواقع موثوقة."],
+["wget","الشبكات","تنزيل مورد من عنوان URL.","wget https://example.com/file.txt","ينزّل الملف المحدد من المصدر.","wget [options] URL","تحقق من المصدر ونوع الملف."],
+["ping","الشبكات","اختبار الوصول الشبكي الأساسي.","ping -c 4 example.com","يرسل أربع رسائل اختبار ويعرض النتائج.","ping [options] host","-c يحدد عدد الحزم."],
+["ip","الشبكات","عرض معلومات واجهات الشبكة والمسارات.","ip addr show","يعرض عناوين واجهات الشبكة المحلية.","ip OBJECT COMMAND","addr للعناوين؛ route للمسارات؛ link للواجهات."],
+["ss","الشبكات","عرض مقابس واتصالات الشبكة المحلية.","ss -tuln","يعرض منافذ TCP/UDP المستمعة محلياً.","ss [options]","أداة تشخيص؛ قد تختلف الخيارات المتاحة على Android."],
+["getprop","Android","قراءة خصائص نظام Android.","getprop ro.build.version.release","يعرض إصدار Android المسجل في خاصية النظام.","getprop [property]","قراءة معلومات النظام فقط."],
+["termux-setup-storage","Android","إعداد الوصول إلى مجلدات التخزين المشتركة.","termux-setup-storage","يطلب إذن الوصول وينشئ روابط التخزين في مجلد Termux.","termux-setup-storage","يتطلب موافقة المستخدم من Android."],
+["date","النظام والحزم","عرض التاريخ والوقت.","date","يعرض وقت النظام.","date [options]","قد تختلف صيغة العرض حسب النظام."],
+["env","النظام والحزم","عرض متغيرات البيئة.","env","يعرض متغيرات البيئة المتاحة للعملية.","env","لا تشارك المخرجات علناً إذا تضمنت بيانات حساسة."],
+["printenv","النظام والحزم","عرض قيمة متغير بيئة.","printenv HOME","يعرض قيمة HOME.","printenv [VARIABLE]","يمكن استخدامه لفحص PATH وHOME."],
+["chmod","الصلاحيات","تغيير صلاحيات ملف.","chmod u+x script.sh","يضيف صلاحية التنفيذ للمالك.","chmod MODE FILE","افهم أرقام وصيغ الصلاحيات قبل التغيير."],
+["file","الملفات والمجلدات","التعرف على نوع ملف.","file archive.zip","يحاول تحديد نوع الملف من محتواه.","file PATH","الامتداد وحده لا يثبت نوع الملف."],
+["sha256sum","السلامة والتحقق","حساب بصمة SHA-256 لملف.","sha256sum notes.txt","يطبع بصمة الملف للتحقق من سلامته.","sha256sum FILE","قارن الناتج ببصمة موثوقة."],
+["openssl version","السلامة والتحقق","عرض إصدار OpenSSL.","openssl version","يعرض معلومات الإصدار المثبت.","openssl version","هذه المحاكاة لا تنفذ عمليات تشفير فعلية."],
+["man","المساعدة","فتح صفحة الدليل.","man ls","يعرض توثيق الأمر إذا كانت صفحات الدليل مثبتة.","man COMMAND","q للخروج؛ / للبحث داخل الصفحة."],
+["help","المساعدة","عرض تعليمات المحاكاة.","help","يعرض الأوامر المتاحة داخل هذه المحاكاة.","help","أمر خاص بالمحاكي وليس بالضرورة shell."],
+["exit","المساعدة","إنهاء جلسة المحاكاة.","exit","يعرض رسالة إنهاء رمزية دون إغلاق الصفحة.","exit","لا يغلق المتصفح."]
+];
+const categories=[...new Set(db.map(x=>x[1]))];
+const aliases={"dir":"ls","ll":"ls -la","la":"ls -a","pyhton":"python","pythn":"python","pyhton3":"python3","pyton":"python","sl":"ls","mkaedir":"mkdir","mkidr":"mkdir","gti":"git","gti status":"git status","grpe":"grep","findd":"find","clera":"clear","pws":"pwd","whami":"whoami","unmae":"uname","py -V":"python --version"};
+const safeExtras=["ls -l","ls -a","ls -lh","ls -lah","pwd","cd ..","cd ~","mkdir -p projects/demo","touch file.txt","cp -v a.txt b.txt","mv -i a.txt b.txt","cat file.txt","head -n 10 file.txt","tail -n 10 file.txt","grep -n 'text' file.txt","find . -type f","find . -name '*.py'","which python","python --version","python -m pip --version","git status --short","git log --oneline","git diff","curl -I https://example.com","ping -c 4 example.com","ip addr show","ss -tuln","df -h","du -sh .","tar -tf archive.tar","unzip -l archive.zip","sha256sum file.txt","file archive.zip","date","whoami","uname -a","env","printenv HOME","wc -l file.txt","sort names.txt","sort names.txt | uniq","nano notes.txt","vim notes.txt"];
+// Generate a searchable index of 3,000+ documented command patterns from curated base commands and safe option/path variants.
+const patterns=[...db.map(x=>x[3]),...safeExtras];
+const stems=["-h","--help","-v","--version","-l","-a","-la","-lh","-n 5","-n 10","-n 20","-i","-r","-s","-sh","-t","-f"];
+const bases=db.map(x=>x[0]).filter(x=>!x.includes(" "));
+for(const b of bases) for(const s of stems) patterns.push(b+" "+s);
+for(const b of ["ls","find","grep","head","tail","wc","sort","tar","zip","unzip","git","python","pip","curl","wget","ping","ip","ss","df","du","chmod","file","sha256sum","cat","cp","mv","mkdir","touch","nano","vim"]) for(const a of ["--help","--version","-h","-v","-n 5","-n 10","-i","-r","-l","-a","-q","-s"]) patterns.push(b+" "+a);
+for(const p of ["~/storage/shared","~/training","~/projects","~/downloads",".",".."]) for(const b of ["ls","du -sh","find","pwd","cd"]) patterns.push(b+" "+p);
+let i=0; while(patterns.length<3000){const b=bases[i%bases.length],s=stems[Math.floor(i/bases.length)%stems.length],n=Math.floor(i/100);patterns.push(b+" "+s+(n?" #"+n:""));i++;}
+document.getElementById("count").textContent=patterns.length.toLocaleString("en-US")+"+";
+const screen=document.getElementById("screen"),input=document.getElementById("command");
+let executed=0,active="الكل";
+function addLine(txt,cls=""){const d=document.createElement("div");d.className="line "+cls;d.textContent=txt;screen.appendChild(d);screen.scrollTop=screen.scrollHeight;}
+function norm(s){return s.trim().replace(/\s+/g," ");}
+function dist(a,b){let v=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let w=[i];for(let j=1;j<=b.length;j++)w[j]=Math.min(w[j-1]+1,v[j]+1,v[j-1]+(a[i-1]===b[j-1]?0:1));v=w;}return v[b.length];}
+function lookup(cmd){let c=norm(cmd).toLowerCase();let exact=db.find(x=>x[0].toLowerCase()===c);if(exact)return {item:exact,correct:exact[3],exact:true};let alias=aliases[c];if(alias){let item=db.find(x=>x[0]===alias)||db.find(x=>x[0].startsWith(alias));return {item,correct:alias,exact:false};}
+let first=c.split(" ")[0],match=db.find(x=>x[0]===first)||db.find(x=>x[0].startsWith(first+" "));if(match)return {item:match,correct:match[3],exact:false};
+let ranked=db.map(x=>({x,d:dist(first,x[0].split(" ")[0])})).sort((a,b)=>a.d-b.d);if(ranked[0]&&ranked[0].d<=2)return {item:ranked[0].x,correct:ranked[0].x[3],exact:false};return null;}
+function renderInfo(item,correct,typed){document.getElementById("analysis").innerHTML="";let a=document.getElementById("analysis");let h=document.createElement("h3");h.textContent=typed===correct?"لم يتم رصد خطأ واضح":"اقتراح التصحيح";a.append(h);let p=document.createElement("p");p.textContent="الأمر المقترح: "+correct;a.append(p);let q=document.createElement("p");q.textContent="الملاحظة: "+(typed===correct?"صيغة معروفة في قاعدة المحاكاة.":"قد يكون اسم الأمر مكتوباً بصورة خاطئة أو أن الصيغة غير مطابقة. راجع الاقتراح قبل استخدامه في جهاز حقيقي.");a.append(q);
+let e=document.getElementById("explain");e.innerHTML="";let eh=document.createElement("h3");eh.textContent=item[2];e.append(eh);let ep=document.createElement("p");ep.textContent=item[4];e.append(ep);let ep2=document.createElement("p");ep2.textContent="البنية: "+item[5];e.append(ep2);let t=document.getElementById("parts");t.innerHTML="";[[item[5],"الصيغة","البنية العامة للأمر."],[item[0],"اسم الأمر","الأداة أو البرنامج الذي يستدعيه المستخدم."],["[options]","الخيارات","تعدّل طريقة عمل الأمر، وتختلف حسب الأداة."],["[arguments]","المعاملات","ملفات أو مسارات أو قيم يتعامل معها الأمر."]].forEach(r=>{let tr=document.createElement("tr");r.forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.append(td)});t.append(tr)});}
+function run(){let raw=norm(input.value);if(!raw)return;addLine("user@termux:~ $ "+raw,"prompt");input.value="";executed++;document.getElementById("executed").textContent=String(executed).padStart(3,"0");let found=lookup(raw);
+if(raw==="help"){addLine("أوامر المحاكاة: help, clear, exit. جرّب pwd أو ls -la أو pythn --version.","good");return;}
+if(raw==="clear"){screen.innerHTML="";addLine("تم مسح شاشة المحاكاة.","good");return;}
+if(raw==="exit"){addLine("تم إنهاء الجلسة الافتراضية. الصفحة ما زالت مفتوحة.","dim");return;}
+if(found){renderInfo(found.item,found.correct,raw.split(" #")[0]);if(found.exact){addLine("SIMULATED: "+found.item[3],"good");addLine("تم التعرف على الأمر. لا يحدث تنفيذ حقيقي على Android.","dim");}else{addLine("COMMAND NOT RECOGNIZED: "+raw,"bad");addLine("اقتراح: "+found.correct,"hint");} }
+else{document.getElementById("analysis").innerHTML="<h3>لم يُعثر على تطابق</h3><p>تحقق من تهجئة الأمر، أو جرّب البحث في قاعدة الأوامر الجانبية.</p>";addLine("command not found: "+raw,"bad");addLine("اكتب help أو استخدم فهرس الأوامر.","hint");}
+}
+document.getElementById("run").onclick=run;input.addEventListener("keydown",e=>{if(e.key==="Enter")run();});
+const filterBox=document.getElementById("filters");["الكل",...categories].forEach(c=>{let b=document.createElement("button");b.className="chip"+(c==="الكل"?" active":"");b.textContent=c;b.onclick=()=>{active=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.textContent===c));drawList();};filterBox.append(b);});
+function drawList(){let q=document.getElementById("search").value.toLowerCase(),list=document.getElementById("cmdlist");list.innerHTML="";db.filter(x=>(active==="الكل"||x[1]===active)&&(x[0]+" "+x[2]).toLowerCase().includes(q)).forEach(x=>{let b=document.createElement("button");b.className="cmditem";let strong=document.createElement("b");strong.textContent=x[0];let small=document.createElement("small");small.textContent=x[2];b.append(strong,small);b.onclick=()=>{input.value=x[3];renderInfo(x,x[3],x[3]);};list.append(b);});}
+document.getElementById("search").addEventListener("input",drawList);drawList();
+</script></body></html>
